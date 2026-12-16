@@ -6,6 +6,7 @@
     <title>Pokedex</title>
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="./css/header.css">
+    <link rel="stylesheet" href="./css/footer.css">
     <link rel="shortcut icon" href="./assets/img/pokeball.svg" type="image/x-icon">
     <link rel="stylesheet" href="./css/fonts.css">
     <script src="./script.js"></script>
@@ -17,11 +18,39 @@
         Pokedex
     </h1>
     <form>
-    <label for="searchIndex"></label>
+    <label for="searchIndex" hidden>Search</label>
     <input id="searchIndex" type="text" minlength="3" required>
-    <button class="search-btn" onclick="sarchPokemon()" type="submit" aria-label="search Pokemon">serach</button>
+    <button class="search-btn" onclick="searchPokemon()" type="submit" aria-label="Search Pokemon">search</button>
     </form>
    </header>
+   <main>
+    <p id="searchFeedback" hidden>No Pokemon found</p>
+    <ul id="pokemonList" class="pokemon-list"></ul>
+    <div id="loadingSpinner" class="loading-spinner" hidden>Loading...</div>
+    <button id="loadMore" onclick="loadMorePokemon()" aria-label="Load more Pokemon">Load more</button>
+   </main>
+   <dialog id="pokemonDialog" aria-label="Pokemon details">
+    <div id="dialogContent"></div>
+   </dialog>
+   <footer>
+    <p class="footer-slogan">&#9889; Gotta catch 'em all</p>
+    <div class="footer-info">
+    <a href="">Impressum</a>
+    <p>&copy; 2026 Pokedex</p>
+    </div>
+    <div class="footer-social">
+        <a href="http://www.tripadvisor.de" target="_blank">
+        <img src="./assets/icons/tripadvisor-icon.png" alt="tripadvisor-icon">
+        </a>
+        <a href="http://www.facebook.de" target="_blank">
+        <img src="./assets/icons/facebook-icon.png" alt="facebook-icon.png">
+        </a>
+        <a href="http://www.instagram.de" target="_blank">
+        <img src="./assets/icons/instagram-icon.png" alt="instagram-icon.png">
+        </a>
+    </div>
+
+   </footer>
     
 </body>
 </html>
