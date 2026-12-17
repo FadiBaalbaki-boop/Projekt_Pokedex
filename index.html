@@ -29,8 +29,10 @@
    <main>
     <p id="searchFeedback" hidden>No Pokemon found</p>
     <ul id="pokemonList" class="pokemon-list"></ul>
-    <div id="loadingSpinner" class="loading-spinner" hidden>Loading...</div>
-    <button id="loadMore" class="load-more-btn" onclick="loadMorePokemon()" aria-label="Load more Pokemon">Load more</button>
+    <div id="loadingSpinner" class="loading-spinner" hidden>
+        <img src="./assets/img/pokeball.svg" alt="Pokeball">
+    </div>
+    <button id="loadMoreBtn" class="load-more-btn" onclick="loadMorePokemon()" aria-label="Load more Pokemon">Load more</button>
    </main>
    <dialog id="pokemonDialog" aria-label="Pokemon details">
     <div id="dialogContent"></div>

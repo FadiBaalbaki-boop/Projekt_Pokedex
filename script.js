@@ -6,15 +6,33 @@ let cachedPokemon = [];
 let isLoading = false;
 
 async function init() {
+    await loadMorePokemon();
+}
+
+async function loadMorePokemon() {
+    if (isLoading) return;
+    toggleLoadingState(true);
     try{
+        await fetchAndRenderBatch();
+    }catch(error) {
+        console.error('Failed to load Pokemon:', error);
+    }finally{
+        toggleLoadingState(false);
+    }
+}
+
+async function fetchAndRenderBatch() {
     const pokemonList = await fetchPokemonList();
     const detailedPokemon = await loadPokemonDetails(pokemonList);
     saveToCache(detailedPokemon);
     offset += LIMIT;
     renderPokemonList(detailedPokemon);
-    }catch(error) {
-        console.error('Failed to load Pokemon:', error);
-    }
+}
+
+function toggleLoadingState(loading) {
+    isLoading = loading;
+    document.getElementById('loadingSpinner').hidden = !loading;
+    document.getElementById('loadMoreBtn').disabled = loading;
 }
 
 function saveToCache(pokemonArray) {
