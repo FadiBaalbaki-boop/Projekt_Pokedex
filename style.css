@@ -13,5 +13,94 @@ main{
     padding: 80px 120px;
     flex: 1;
     background: linear-gradient(135deg, #f5f5f5, #e2e5e9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
 
+.pokemon-list{
+    width: 100%;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.pokemon-card{
+    width: 220px;
+}
+
+.pokemon-card button{
+    width: 100%;
+    height: 200px;
+    border: 2px solid gray;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-direction: column;;
+}
+
+.pokemon-card button:hover{
+    filter: brightness(1.15) saturate(1.9);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+
+}
+
+.card-header{
+    padding: 5px 8px;
+    width: 100%;
+    background-color: gray;
+    color: white;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+}
+
+.bold{
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.pokemon-card img{
+    width: 120px;
+    height: 120px;
+}
+
+.pokemon-card .type-icon{
+    width: 40px;
+    height: 40px;
+}
+
+.pokemon-types{
+    width: 100%;
+    background-color: gray;
+}
+
+.load-more-btn{
+    padding: 15px 80px;
+    background-color: #2a75bb;
+    border: none;
+    color: white; 
+    cursor: pointer;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.load-more-btn:hover{
+    background-color: #1d2c5e;
+}
+
+@media screen and (min-width: 1440px) {
+    main{
+        padding: 40px max(160px, calc(50% - 720px));
+    }
+    
 }

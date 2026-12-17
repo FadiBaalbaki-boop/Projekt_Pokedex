@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pokedex</title>
-    <link rel="stylesheet" href="./style.css">
+    
     <link rel="stylesheet" href="./css/header.css">
     <link rel="stylesheet" href="./css/footer.css">
     <link rel="shortcut icon" href="./assets/img/pokeball.svg" type="image/x-icon">
     <link rel="stylesheet" href="./css/fonts.css">
+    <link rel="stylesheet" href="./css/buttoncolor.css">
+    <link rel="stylesheet" href="./style.css">
     <script src="./script.js"></script>
     <script src="./javascript/template.js"></script>
 </head>
@@ -28,7 +30,7 @@
     <p id="searchFeedback" hidden>No Pokemon found</p>
     <ul id="pokemonList" class="pokemon-list"></ul>
     <div id="loadingSpinner" class="loading-spinner" hidden>Loading...</div>
-    <button id="loadMore" onclick="loadMorePokemon()" aria-label="Load more Pokemon">Load more</button>
+    <button id="loadMore" class="load-more-btn" onclick="loadMorePokemon()" aria-label="Load more Pokemon">Load more</button>
    </main>
    <dialog id="pokemonDialog" aria-label="Pokemon details">
     <div id="dialogContent"></div>
