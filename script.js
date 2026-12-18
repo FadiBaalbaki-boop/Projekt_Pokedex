@@ -70,3 +70,40 @@ function renderPokemonList(pokemonArray) {
     }
     pokemonListRef.innerHTML += cardsHtml;
 }
+
+function searchPokemon() {
+    let search = document.getElementById('searchIndex').value;
+    if (search.trim().length >= 3){
+       search =  search.trim().toLowerCase();
+       let hit = filterPokemon(search);
+       renderSearchResult(hit);
+    }else{
+       let feedback = document.getElementById('searchFeedback');
+       feedback.textContent = 'Please enter at least 3 characters';
+       feedback.hidden = false;
+    }
+}
+
+function filterPokemon(search) {
+    let filteredPokemon = [];
+    for (let i = 0; i < cachedPokemon.length; i++) {
+        if (cachedPokemon[i].name.toLowerCase().includes(search)){
+            filteredPokemon.push(cachedPokemon[i]);
+        }   
+    }
+    return filteredPokemon;
+}
+
+function renderSearchResult(hit) {
+    let list = document.getElementById('pokemonList');
+    list.innerHTML = "";
+    document.getElementById('loadMoreBtn').hidden = true;
+    let feedback = document.getElementById('searchFeedback')
+    if(hit.length === 0){
+       feedback.hidden = false;
+       feedback.textContent = "No Pokemon found";
+    }else{
+        feedback.hidden = true;
+    }
+    renderPokemonList(hit);
+}

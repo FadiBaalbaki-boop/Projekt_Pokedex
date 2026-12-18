@@ -17,17 +17,17 @@
 <body onload="init()">
    <header>
     <h1>
-        <img class="pokeball-pic" src="./assets/img/pokeball.svg" alt="Pokéball">
+        <a href="./index.html"><img class="pokeball-pic" src="./assets/img/pokeball.svg" alt="Pokéball"></a>
         Pokedex
     </h1>
     <form>
     <label for="searchIndex" hidden>Search</label>
     <input id="searchIndex" type="text" minlength="3" required>
-    <button class="search-btn" onclick="searchPokemon()" type="submit" aria-label="Search Pokemon">search</button>
+    <button class="search-btn" onclick="searchPokemon()" type="button" aria-label="Search Pokemon">search</button>
     </form>
    </header>
    <main>
-    <p id="searchFeedback" hidden>No Pokemon found</p>
+    <p class="feedback" id="searchFeedback" hidden>No Pokemon found</p>
     <ul id="pokemonList" class="pokemon-list"></ul>
     <div id="loadingSpinner" class="loading-spinner" hidden>
         <img src="./assets/img/pokeball.svg" alt="Pokeball">
