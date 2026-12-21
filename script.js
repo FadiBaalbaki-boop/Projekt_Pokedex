@@ -109,6 +109,10 @@ function renderSearchResult(hit) {
     renderPokemonList(hit);
 }
 
+function capitalize(text) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function findPokemonByID(id) {
     for (let i = 0; i < cachedPokemon.length; i++) {
         if(cachedPokemon[i].id === id)
