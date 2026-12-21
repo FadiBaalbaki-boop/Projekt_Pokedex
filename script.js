@@ -1,5 +1,5 @@
 const BASE_URL = 'https://pokeapi.co';
-const LIMIT = 20;
+const LIMIT = 100;
 
 let offset = 0;
 let cachedPokemon = [];
@@ -106,4 +106,20 @@ function renderSearchResult(hit) {
         feedback.hidden = true;
     }
     renderPokemonList(hit);
+}
+
+function findPokemonByID(id) {
+    for (let i = 0; i < cachedPokemon.length; i++) {
+        if(cachedPokemon[i].id === id)
+            return cachedPokemon[i];   
+    }
+}
+
+function openPokemonCard(id) {
+  let openDialog = document.getElementById('pokemonDialog');
+  let content = document.getElementById('dialogContent');
+  let pokemon = findPokemonByID(id);
+  if(!pokemon) return; 
+  content.innerHTML = getPokemonDialogTemplate(pokemon);
+    openDialog.showModal();
 }
