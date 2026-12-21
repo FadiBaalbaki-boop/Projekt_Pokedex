@@ -4,6 +4,7 @@ const LIMIT = 100;
 let offset = 0;
 let cachedPokemon = [];
 let isLoading = false;
+let currentPokemonIndex = 0;
 
 async function init() {
     await loadMorePokemon();
@@ -120,6 +121,40 @@ function openPokemonCard(id) {
   let content = document.getElementById('dialogContent');
   let pokemon = findPokemonByID(id);
   if(!pokemon) return; 
+  currentPokemonIndex = cachedPokemon.findIndex((pokemon) => pokemon.id === id);
   content.innerHTML = getPokemonDialogTemplate(pokemon);
     openDialog.showModal();
+}
+
+function closePokemonDialog() {
+    let openDialog = document.getElementById('pokemonDialog');
+    openDialog.close();
+}
+
+function closeDialogOnBackground(event){
+    if (event.target.id === "pokemonDialog"){
+        closePokemonDialog();
+    }
+}
+
+function backPokemon() {
+    let content = document.getElementById('dialogContent');
+    currentPokemonIndex = currentPokemonIndex -1;
+
+    if(currentPokemonIndex < 0){
+        currentPokemonIndex = cachedPokemon.length - 1;
+    }
+    const pokemon = cachedPokemon[currentPokemonIndex];
+    content.innerHTML = getPokemonDialogTemplate(pokemon);
+}
+
+function nextPokemon() {
+    let content = document.getElementById('dialogContent');
+    currentPokemonIndex = currentPokemonIndex +1;
+
+    if(currentPokemonIndex >= cachedPokemon.length){
+        cachedPokemon.length = currentPokemonIndex + 1;
+    }
+    const pokemon = cachedPokemon[currentPokemonIndex];
+    content.innerHTML = getPokemonDialogTemplate(pokemon);
 }

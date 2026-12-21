@@ -35,7 +35,7 @@
     </div>
     <button id="loadMoreBtn" class="load-more-btn" onclick="loadMorePokemon()" aria-label="Load more Pokemon">Load more</button>
    </main>
-   <dialog id="pokemonDialog" class="pokemon-dialog" aria-label="Pokemon details">
+   <dialog id="pokemonDialog" class="pokemon-dialog" onclick="closeDialogOnBackground(event)" label="Pokemon details">
     <div id="dialogContent"></div>
    </dialog>
    <footer>

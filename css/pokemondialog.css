@@ -1,0 +1,80 @@
+.pokemon-dialog{
+    padding: 0;
+    width: 90%;
+    max-width: 450px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: auto;
+    border: none;
+    border-radius: 40px;
+}
+
+.pokemon-dialog::backdrop{
+    backdrop-filter: blur(4px);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.pokemon-dialog .card-header{
+    padding: 20px;
+    justify-content: space-between;
+}
+
+.pokemon-dialog .bold{
+    min-width: 50px;
+    font-size: 22px;
+}
+
+.pokemon-dialog .close-dialog{
+    border: none;
+    background: transparent;
+}
+
+.pokemon-dialog .close-dialog:hover{
+    transform: scale(1.3);
+    cursor: pointer;
+}
+
+.pokemon-dialog .pokemon-pic{
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+}
+
+.pokemon-dialog .dialog-card{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.pokemon-dialog .pokemon-types{
+    width: 100%;
+    padding: 6px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pokemon-dialog .pokemon-types img{
+    width: 80px;
+    height: 80px;
+}
+
+.pokemon-dialog .arrow{
+    border: none;
+    background-color: transparent;
+    filter:brightness(0) invert(1);
+}
+
+.pokemon-dialog .arrow:hover{
+    transform: scale(1.3);
+    cursor: pointer;
+}
+
+.pokemon-dialog .arrow img{
+    width: 50px;
+    height: 50px;
+}
