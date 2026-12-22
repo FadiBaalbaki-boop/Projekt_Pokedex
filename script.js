@@ -65,34 +65,45 @@ async function getPokemonDetails(url) {
 
 function renderPokemonList(pokemonArray) {
    let  pokemonListRef = document.getElementById('pokemonList');
-    let cardsHtml = "";
+   let cardsHtml = "";
     for (let i = 0; i < pokemonArray.length; i++) {
         cardsHtml += getPokemonCardTemplate(pokemonArray[i]);  
     }
     pokemonListRef.innerHTML += cardsHtml;
 }
 
+function capitalize(text) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function searchPokemon() {
-    let search = document.getElementById('searchIndex').value;
+    let search = document.getElementById('searchIndex').value.trim().toLowerCase();
+
+    if(search === "") return resetSearchView();
     if (search.trim().length >= 3){
        search =  search.trim().toLowerCase();
        let hit = filterPokemon(search);
-       renderSearchResult(hit);
+       renderSearchResult(filterPokemon(search));
     }else{
-       let feedback = document.getElementById('searchFeedback');
-       feedback.textContent = 'Please enter at least 3 characters';
-       feedback.hidden = false;
+       showSearchFeedback('Please enter at least 3 characters');
     }
 }
 
+function resetSearchView() {
+    document.getElementById('pokemonList').innerHTML = "";
+    document.getElementById('searchFeedback').hidden = true;
+    document.getElementById('loadMoreBtn').hidden = false;
+    renderPokemonList(cachedPokemon);
+}
+
+function showSearchFeedback(text) {
+    let feedback = document.getElementById('searchFeedback');
+    feedback.textContent = text;
+    feedback.hidden = false;
+}
+
 function filterPokemon(search) {
-    let filteredPokemon = [];
-    for (let i = 0; i < cachedPokemon.length; i++) {
-        if (cachedPokemon[i].name.toLowerCase().includes(search)){
-            filteredPokemon.push(cachedPokemon[i]);
-        }   
-    }
-    return filteredPokemon;
+    return cachedPokemon.filter(p => p.name.toLowerCase().includes(search));
 }
 
 function renderSearchResult(hit) {
@@ -107,10 +118,6 @@ function renderSearchResult(hit) {
         feedback.hidden = true;
     }
     renderPokemonList(hit);
-}
-
-function capitalize(text) {
-    return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function findPokemonByID(id) {
@@ -161,4 +168,14 @@ function nextPokemon() {
     }
     const pokemon = cachedPokemon[currentPokemonIndex];
     content.innerHTML = getPokemonDialogTemplate(pokemon);
+}
+
+function showStatsTab(id) {
+    let pokemon = findPokemonByID(id);
+    document.getElementById('tabContent').innerHTML = getPokemonStatsTemplate(pokemon.stats);
+}
+
+function showMainTab(id) {
+    let pokemon = findPokemonByID(id);
+    document.getElementById('tabContent').innerHTML = getMainTabTemplate(pokemon);
 }

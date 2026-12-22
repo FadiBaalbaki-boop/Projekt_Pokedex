@@ -51,8 +51,16 @@ function getPokemonDialogTemplate(pokemon) {
         </button>
         </div>
     </div>
-    <div class="dialog-stats">${getPokemonStatsTemplate(pokemon.stats)}</div>
-    `
+    <div class="overlay-bottom-dark">
+    <div class="tab-buttons">
+        <button type="button" onclick="showMainTab(${pokemon.id})" aria-label="Show main details">Main</button>
+        <button type="button" onclick="showStatsTab(${pokemon.id})" aria-label="Show stats">Stats</button>
+    </div>
+    <div id="tabContent" class="dialog-stats">
+        ${getPokemonStatsTemplate(pokemon.stats)}
+    </div>
+    </div>
+   `
 }
 
 function getPokemonStatsTemplate(stats) {
@@ -67,7 +75,14 @@ function getPokemonStatsTemplate(stats) {
         <progress value="${statValue}" max="200"></progress>
         </div>`;
     }
-    return html;
-
-    
+    return html; 
 }
+
+function getMainTabTemplate(pokemon) {
+    let abilities = pokemon.abilities.map(a => capitalize(a.ability.name)).join(', ');
+    return`
+    <div class="stat-row"><span>Height:</span><span class="text-info">${pokemon.height / 10} m</span></div>
+    <div class="stat-row"><span>Weight:</span><span class="text-info">${pokemon.weight / 10}kg</span></div>
+    <div class="stat-row"><span>Abilities:</span><span class="text-info">${abilities}</span></div>
+
+`}
